@@ -1,0 +1,24 @@
+Acme Corp - IT Security Policy (Draft v0.3)
+
+1. Introduction
+This document outlines basic security practices for Acme Corp employees.
+
+2. Passwords
+Employees must use a password to log into their work laptop. Passwords should not be shared with others.
+
+3. Email Usage
+Employees should be careful about clicking links in suspicious emails.
+
+4. Data Backup
+The IT team performs backups of the main file server on a best-effort basis.
+
+5. Remote Work
+Employees working remotely should use their company laptop and avoid public Wi-Fi when possible.
+
+6. Incident Reporting
+If an employee suspects a security incident, they should email the IT helpdesk.
+
+7. Acceptable Use
+Company devices are for business use. Personal use is allowed in moderation.
+
+End of document.

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRC Risk Assessment | AI Compliance Gap Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="matrixCanvas"></canvas>
+
+  <div class="boot-overlay" id="bootOverlay">
+    <div class="boot-text" id="bootText"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">GRC</span>
+      <span class="brand-text glitch" data-text="Risk Assessment">Risk Assessment</span>
+    </div>
+    <span class="tagline">AI-Powered Compliance Gap Analyzer · ISO/IEC 27001</span>
+  </header>
+
+  <main>
+    <section class="upload-card" id="uploadCard">
+      <h1>Find your compliance gaps before an auditor does.</h1>
+      <p class="sub">Upload a security policy document (.pdf, .docx, .txt). The AI checks it against 17 ISO 27001 Annex A controls and flags exactly what's missing.</p>
+
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <span id="dropzoneText">Click to choose a file, or drag it here</span>
+        <span id="fileName" class="filename"></span>
+      </label>
+      <input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden />
+
+      <button id="analyzeBtn" disabled>Run Compliance Analysis</button>
+      <p class="hint">This calls the backend, which queries Groq (llama-3.1-8b-instant) once per control. Takes ~15-30 seconds for 17 controls.</p>
+    </section>
+
+    <section class="status-bar hidden" id="statusBar">
+      <div class="spinner"></div>
+      <span id="statusText">Analyzing document against ISO 27001 controls...</span>
+    </section>
+
+    <section class="results hidden" id="resultsSection">
+      <div class="score-card">
+        <div class="score-ring" id="scoreRing">
+          <span id="scoreValue">0%</span>
+        </div>
+        <div class="score-meta">
+          <h2>Overall Compliance Score</h2>
+          <p id="scoreFile" class="muted"></p>
+          <div class="legend">
+            <span class="badge compliant">Compliant</span>
+            <span class="badge partial">Partial</span>
+            <span class="badge non-compliant">Non-Compliant</span>
+          </div>
+        </div>
+        <button id="exportBtn">Export PDF Report</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th>Control</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-status" id="modalStatus"></p>
+      <h4>Evidence found</h4>
+      <p id="modalEvidence"></p>
+      <h4>Gap reason</h4>
+      <p id="modalGap"></p>
+      <h4>Recommended fix</h4>
+      <p id="modalFix"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&gt; SYSTEM BUILT BY <span class="footer-name">MUHAMMAD HISSAN</span> · <span class="footer-org">PAF-IAST</span> · GRC RISK ASSESSMENT<span class="cursor-blink">_</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
